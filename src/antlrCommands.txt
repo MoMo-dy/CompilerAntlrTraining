@@ -1,0 +1,15 @@
+ ------------- COMPILE ANTLR .G4 FILE ------- WITH OPTIONS
+ -- you have to be inside your .g4 folder
+ ..\..\lib\antlr-4.13.2-complete.jar [OPTIONS] [FILE.g4]
+ OPTIONS LIKE
+ -no-listener
+ -visitor
+
+ -------------- COMPILE GENERATED JAVA FILE FROM ANTLR -------------
+ -- you have to be inside your .g4 java generated folder
+javac -cp  ".;..\..\lib\*" *.java
+
+
+-------- TO RUN ANTLR USE ------------
+-- you have to be outside the package of .g4
+java -cp ".;..\lib\antlr-4.13.2-complete.jar" org.antlr.v4.gui.TestRig [JAVA_CLASS_FOLDER_ANTLR_FILES] prog [TEST_FOLDER] -gui
