@@ -6,15 +6,15 @@ grammar Expr;
     package antlrVisitor;
 }
 // start variable
-prog: (decl | expr)+ EOF
+prog: (decl | expr)+                # Program
     ;
-decl: ID ':' INT_TYPE '=' NUM
+decl: ID ':' INT_TYPE '=' NUM       # Declaration
     ;
 // ANTLR resolves amiguities in favor of the alternative given first.
-expr: expr '*' expr
-    | expr '+' expr
-    | ID
-    | NUM
+expr: expr '*' expr                 # Multiplication
+    | expr '+' expr                 # Addition
+    | ID                            # Variable
+    | NUM                           # Number
     ;
 
 // Tokens
