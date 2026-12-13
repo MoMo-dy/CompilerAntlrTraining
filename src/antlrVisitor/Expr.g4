@@ -6,7 +6,7 @@ grammar Expr;
     package antlrVisitor;
 }
 // start variable
-prog: (decl | expr)+                # Program
+prog: (decl | expr)+ EOF                # Program
     ;
 decl: ID ':' INT_TYPE '=' NUM       # Declaration
     ;
@@ -22,4 +22,4 @@ ID : [a-z][a-zA-Z0-9_]*;
 NUM : '0' | '-' ? [1-9][0-9]*;
 INT_TYPE : 'INT';
 COMMENT : '--' ~[\r\n]* -> skip;
-WS : [ \t\n]+ -> skip;
+WS : [ \t\r\n]+ -> skip;

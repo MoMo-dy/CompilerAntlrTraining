@@ -1,5 +1,8 @@
-import antlr.ExprLexer;
-import antlr.ExprParser;
+
+import antlrVisitor.ExprLexer;
+import antlrVisitor.ExprParser;
+import antlrVisitor.expression.AntlrToProgram;
+import antlrVisitor.expression.ExpressionProcessor;
 import antlrVisitor.expression.Program;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
@@ -7,11 +10,13 @@ import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
 
 import java.io.IOException;
+import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) {
         if(args.length != 1){
-            System.err.print("Usage: file name");
+            System.out.println(Arrays.toString(args));
+            System.err.println("Usage: file name");
             return;
         }
         String fileName = args[0];
@@ -21,8 +26,19 @@ public class Main {
         // parse from the start symbol 'prog'
         ParseTree antlrAST = parser.prog();
         // Create a visitor for converting the parse tree into Program/Expression object
-        Program progVisitor = new Program();
+        AntlrToProgram progVisitor = new AntlrToProgram();
+        Program prog = progVisitor.visit(antlrAST);
 
+        if(progVisitor.semanticErrors.isEmpty()){
+            ExpressionProcessor ep = new ExpressionProcessor(prog.expressions);
+            for(String evaluation : ep.getEvaluationResults()){
+                System.out.println(evaluation);
+            }
+        } else {
+            for (String err : progVisitor.semanticErrors){
+                System.out.println(err);
+            }
+        }
 
     }
     /*
