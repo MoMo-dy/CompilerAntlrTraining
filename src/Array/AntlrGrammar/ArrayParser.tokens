@@ -1,0 +1,12 @@
+Array=1
+OpenBraces=2
+Comma=3
+CloseBraces=4
+ArrINT=5
+ArrSTR=6
+WS=7
+NL=8
+'arr'=1
+'['=2
+','=3
+']'=4
